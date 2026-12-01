@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué regalar a Natalia la mejor?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#0b132b; --noche2:#14204a; --oro:#d4af37; --rojo:#8b0000; --crema:#fdfbf7;
+  --titulo:'Cinzel',Georgia,'Times New Roman',serif;
+  --texto:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,var(--noche2),var(--noche) 65%);color:var(--crema);font-family:var(--texto);font-size:1.2rem;line-height:1.5;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#estrellas{z-index:0}
+#confeti{z-index:50}
+main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+.pantalla{display:none;width:100%;max-width:520px;text-align:center}
+.pantalla.activa{display:block;animation:entra .5s ease both}
+.pantalla.sale{animation:sale .3s ease both}
+@keyframes entra{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes sale{to{opacity:0;transform:translateX(-40px)}}
+h1,h2{font-family:var(--titulo);color:var(--oro);font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.9rem,8vw,2.8rem);margin:.4em 0}
+h2{font-size:clamp(1.3rem,5.5vw,1.8rem);margin-bottom:.9em}
+.sub{opacity:.88;margin:0 auto 1.6em;max-width:30ch}
+.coronas{display:flex;justify-content:center;gap:.7em;font-size:2.4rem;margin-bottom:.2em}
+.coronas span{animation:flota 3.6s ease-in-out infinite}
+.coronas span:nth-child(2){animation-delay:.5s}.coronas span:nth-child(3){animation-delay:1s}
+@keyframes flota{50%{transform:translateY(-7px)}}
+.btn{display:block;width:100%;font:inherit;font-weight:600;font-size:1.15rem;cursor:pointer;border-radius:14px;padding:.85em 1.1em;text-decoration:none;text-align:center;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.btn.oro{background:linear-gradient(180deg,#e6c75a,var(--oro));color:var(--noche);border:0;font-family:var(--titulo);letter-spacing:.03em;box-shadow:0 6px 22px rgba(212,175,55,.3)}
+.btn.oro:hover{transform:translateY(-2px)}
+.btn.borde{background:transparent;color:var(--crema);border:1.5px solid rgba(212,175,55,.6);margin-top:.7em}
+.btn.borde:hover{background:rgba(212,175,55,.12)}
+.opciones{display:grid;gap:.7em}
+.opcion{background:rgba(253,251,247,.06);border:1.5px solid rgba(212,175,55,.45);color:var(--crema);text-align:left;display:flex;align-items:center;gap:.8em;font:inherit;font-size:1.15rem;padding:.8em 1em;border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opcion:hover{background:rgba(212,175,55,.16);border-color:var(--oro);transform:translateX(3px)}
+.opcion:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.opcion .ic{font-size:1.7rem;flex:none}
+.opcion small{display:block;opacity:.75;font-size:.95rem}
+.progreso{height:4px;background:rgba(253,251,247,.15);border-radius:4px;margin:0 auto 1.6em;max-width:240px;overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--oro);transition:width .4s}
+.pergamino{background:linear-gradient(160deg,#fffaf0,#f3e7c8);color:#2a1d12;border-radius:6px 6px 18px 18px;border:3px double var(--oro);padding:1.2em 1.2em 1.4em;box-shadow:0 0 0 5px rgba(139,0,0,.55),0 20px 50px rgba(0,0,0,.5);text-align:center;position:relative}
+.pergamino .cinta{display:inline-block;background:var(--rojo);color:var(--crema);font-family:var(--titulo);font-size:.85rem;padding:.35em 1em;border-radius:999px;margin-bottom:.9em}
+.foto{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:radial-gradient(circle,#fff6d8,#e4cd8b);display:flex;align-items:center;justify-content:center;font-size:5.5rem;border:1.5px solid var(--oro)}
+.foto img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pergamino h2{color:var(--rojo);margin:.8em 0 .3em}
+.pergamino p{margin-bottom:.5em}
+.nota{font-style:italic;background:rgba(139,0,0,.07);border-left:3px solid var(--rojo);padding:.5em .8em;text-align:left;border-radius:0 8px 8px 0}
+.aviso{font-size:1rem;opacity:.85;margin-bottom:.8em;font-style:italic}
+.enlaces{display:grid;gap:.55em;margin-top:1em}
+.btn.compra{background:var(--rojo);color:var(--crema);border:0}
+.btn.compra:hover{background:#a50f0f;transform:translateY(-2px)}
+.sin-enlace{font-style:italic;opacity:.8}
+.pie{margin-top:1.2em}
+.gustos{display:grid;gap:.7em;margin-bottom:1.3em;text-align:left}
+.gusto{display:flex;gap:.8em;background:rgba(253,251,247,.06);border:1.5px solid rgba(212,175,55,.45);border-radius:14px;padding:.8em 1em}
+.gusto .ic{font-size:1.9rem;flex:none}
+.gusto h3{font-family:var(--titulo);color:var(--oro);font-size:1.05rem;margin-bottom:.1em}
+.gusto p{opacity:.85;font-size:1rem}
+.gusto ul{margin:.3em 0 0 1.1em;font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="estrellas" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<main><div id="app" aria-live="polite"></div></main>
+
+<script>
+/* ==========================================================================
+   ZONA EDITABLE — AQUÍ PUEDES CAMBIAR TODO SIN SABER PROGRAMAR
+   Respeta siempre las comillas "" , las comas , y los corchetes [ ] { }.
+   ========================================================================== */
+
+/* --- TEXTOS DE BIENVENIDA ------------------------------------------------ */
+const TEXTOS = {
+  titulo: "¿Qué regalar a Natalia la mejor?",
+  subtitulo: "Descubre qué regalarme.",
+  botonInicio: "Yeeeeahhhh, vamos allá"
+};
+
+/* --- LISTA DE REGALOS -----------------------------------------------------
+   Para AÑADIR un regalo: copia un bloque entero { ... }, (con su coma al final)
+   y pégalo dentro de la lista. Para QUITAR uno: borra su bloque entero.
+
+   Campos de cada regalo:
+   titulo      -> Nombre del regalo que verá la familia.
+   presupuesto -> SOLO uno de estos tres: "<20"  (menos de 20 €)
+                                          "20-50" (entre 20 € y 50 €)
+                                          ">50"  (más de 50 €)
+   categoria   -> SOLO uno de estos: "deporte" | "moda" | "cuidado"
+                  ("cuidado" incluye perfumería y maquillaje)
+   descripcion -> Texto corto que explica el regalo.
+   imagenUrl   -> Pega aquí la dirección de la foto entre comillas
+                  (clic derecho sobre la foto en la tienda > "Copiar dirección de imagen").
+                  Si lo dejas vacío "" se verá un icono dorado, nunca una foto rota.
+   icono       -> Emoji que se muestra cuando no hay foto (ej. "👟").
+   enlaces     -> Lista de botones de compra. Cada uno: { texto: "Ver en Zalando", url: "https://..." }
+                  Si no tienes enlace aún, deja los corchetes vacíos: []
+   notasExtra  -> Color, talla, tono, preferencias, etc. Si no hay nada, deja "".
+   ------------------------------------------------------------------------ */
+const REGALOS = [
+
+  /* ===== MÁS DE 50 € ===== */
+  {
+    titulo: "Reebok Classic ATR Chill",
+    presupuesto: ">50",
+    categoria: "moda",
+    descripcion: "Zapatillas vintage Reebok Classic ATR Chill.",
+    imagenUrl: "https://img01.ztat.net/article/spp-media-p1/6359f1fcc59443c38cd040758e6cce2d/0f97994357f14874adc9393bcb84ae70.jpg?imwidth=762&filter=packshot",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "👟",
+    enlaces: [
+      { texto: "Ver en Zalando", url: "https://www.zalando.es/reebok-classic-chill-zapatillas-vintage-chalkexpressochalk-re011a0vx-a11.html" }
+    ],
+    notasExtra: ""
+  },
+  {
+    titulo: "Reebok Classic Club C Revenge (unisex)",
+    presupuesto: ">50",
+    categoria: "moda",
+    descripcion: "Zapatillas vintage Reebok Classic Club C Revenge, modelo unisex.",
+    imagenUrl: "https://img01.ztat.net/article/spp-media-p1/2b3244bf5fac45369e59cb20ed96cd87/6a7da45531ea4d58894cac1645823e71.jpg?imwidth=1800",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "👟",
+    enlaces: [
+      { texto: "Ver en Zalando", url: "https://www.zalando.es/reebok-classic-club-c-revenge-vintage-unisex-zapatillas-whiteblackgum-re015o0mj-a11.html" }
+    ],
+    notasExtra: ""
+  },
+  {
+    titulo: "Chaqueta",
+    presupuesto: ">50",
+    categoria: "moda",
+    descripcion: "Una chaqueta para el invierno.",
+    imagenUrl: "",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🧥",
+    enlaces: [],     // <-- AÑADE AQUÍ ENLACES
+    notasExtra: "Pregunta a Natalia antes de comprarla."
+  },
+
+  /* ===== ENTRE 20 € Y 50 € ===== */
+  {
+    titulo: "Pantalones de Muay Thai Leone 1947",
+    presupuesto: "20-50",
+    categoria: "deporte",
+    descripcion: "Pantalones de boxeo tailandés para entrenar.",
+    imagenUrl: "https://www.leone1947.com/cdn/shop/files/AB760_03_2_2ade48bf-b455-480c-9fe8-66a7f97d4202.jpg?v=1747733359&width=3840",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🥊",
+    enlaces: [
+      { texto: "Ver en Decathlon", url: "https://www.decathlon.es/es/p/mp/leone1947-pantalon-kick-y-thai-basic-2-burdeos/5439f9f2-3e41-4997-8562-603dca6213ee/c14c15c66" }
+    ],
+    notasExtra: "Color burdeos o similar."
+  },
+  {
+    titulo: "Protector de pecho",
+    presupuesto: "20-50",
+    categoria: "deporte",
+    descripcion: "Protección de pecho para los entrenamientos.",
+    imagenUrl: "https://contents.mediadecathlon.com/p2190291/k$07396131d8619416b1ae87cf29c3362b/picture.jpg",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🥋",
+    enlaces: [
+      { texto: "Ver en Decathlon", url: "https://www.decathlon.es/es/p/sujetador-deportivo-sujecion-alta-con-proteccion-mujer-outshock-500-negro/304531/c382c77m8520511" }
+    ],
+    notasExtra: "Equipamiento de protección deportiva."
+  },
+  {
+    titulo: "Espinilleras Ben Lee Guardian",
+    presupuesto: "20-50",
+    categoria: "deporte",
+    descripcion: "Espinilleras para Muay Thai / kickboxing.",
+    imagenUrl: "https://www.benleeboxing.com/cdn/shop/products/guardian.jpg?v=1614456789&width=800",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🛡️",
+    enlaces: [
+      { texto: "Ver en Ben Lee", url: "http://benleeboxing.com/products/guardian?variant=50252667552070" }
+    ],
+    notasExtra: "Protección para entrenamientos."
+  },
+  {
+    titulo: "Sombra de ojos líquida Armani Runaway Eye Tint",
+    presupuesto: "20-50",
+    categoria: "cuidado",
+    descripcion: "Sombra de ojos líquida de Armani.",
+    imagenUrl: "https://www.druni.es/media/catalog/product/4/7/4722.jpg",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "💄",
+    enlaces: [
+      { texto: "Ver en Druni", url: "https://www.druni.es/runaway-eye-tint-eyeshadow-armani-sombra-ojos-liquida" }
+    ],
+    notasExtra: "Tono 20S."
+  },
+
+  /* ===== MENOS DE 20 € ===== */
+  {
+    titulo: "Short de boxeo Joma Combat",
+    presupuesto: "<20",
+    categoria: "deporte",
+    descripcion: "Short de boxeo / Muay Thai / kickboxing con aberturas laterales.",
+    imagenUrl: "",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🥊",
+    enlaces: [
+      { texto: "Ver en Decathlon", url: "https://www.decathlon.es/es/p/mp/short-de-boxeo-con-aberturas-laterales-joma-combat/292627bc-5ac5-4bce-8dc8-019ebdbebfaa/c4" }
+    ],
+    notasExtra: ""
+  },
+  {
+    titulo: "Bolso de mano Even&Odd",
+    presupuesto: "<20",
+    categoria: "moda",
+    descripcion: "Un bolso de mano sencillo y bonito, de Even&Odd o similar.",
+    imagenUrl: "",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "👜",
+    enlaces: [
+      { texto: "Opción 1 en Zalando", url: "https://www.zalando.es/evenandodd-bolso-de-mano-brown-ev451h1au-o11.html" },
+      { texto: "Opción 2 en Zalando", url: "https://zalando.es/evenandodd-bolso-de-mano-brown-ev451h1gf-o11.html" }
+    ],
+    notasExtra: "Puede ser marrón, rojo oscuro o negro, y con hebillas plateadas."
+  },
+  {
+    titulo: "Estuche Intimate Women'secret (eau de toilette)",
+    presupuesto: "<20",
+    categoria: "cuidado",
+    descripcion: "Estuche de colonia Intimate de Women'secret. Este lo he visto y me ha molado pero el que sea me va bien",
+    imagenUrl: "https://www.druni.es/media/catalog/product/1/4/1444573.jpg",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "🧴",
+    enlaces: [
+      { texto: "Ver en Druni", url: "https://www.druni.es/estuche-intimate-womensecret-eau-de-toilette-mujer" }
+    ],
+    notasExtra: ""
+  },
+  {
+    titulo: "Delineador Epic Ink Liner de NYX (waterproof)",
+    presupuesto: "<20",
+    categoria: "cuidado",
+    descripcion: "Delineador de ojos resistente al agua de NYX Professional Makeup.",
+    imagenUrl: "",   // <-- PEGA AQUÍ LA URL DE LA FOTO
+    icono: "💄",
+    enlaces: [
+      { texto: "Ver en Druni", url: "https://www.druni.es/epic-ink-liner-waterproof-nyx-professional-make-up-delineador-de-ojos" }
+    ],
+    notasExtra: ""
+  }
+];
+
+/* --- PREGUNTAS ------------------------------------------------------------
+   Puedes cambiar los textos y los emojis. NO cambies el campo "valor"
+   de las opciones: el programa lo necesita.
+   ------------------------------------------------------------------------ */
+const PREGUNTAS = [
+  { id: "presupuesto", titulo: "¿Cuál es tu presupuesto aproximado?", opciones: [
+    { icono: "🪙", texto: "Menos de 20 €", detalle: "Detalle real", valor: "<20" },
+    { icono: "💰", texto: "Entre 20 € y 50 €", detalle: "Ofrenda intermedia", valor: "20-50" },
+    { icono: "👑", texto: "Más de 50 €", detalle: "Gran tesoro", valor: ">50" }
+  ]},
+  { id: "tipo", titulo: "¿Qué tipo de regalo prefieres hacerme?", opciones: [
+    { icono: "🥊", texto: "Deporte y acción", detalle: "Boxeo / Muay Thai", valor: "deporte" },
+    { icono: "👟", texto: "Moda, calzado y complementos", detalle: "", valor: "moda" },
+    { icono: "🧴", texto: "Cuidado personal", detalle: "Perfumería y maquillaje", valor: "cuidado" },
+    { icono: "✨", texto: "¡Sorpréndeme!", detalle: "Lo que más necesite", valor: "sorpresa" }
+  ]}
+];
+
+/* --- PANTALLA "¡SORPRÉNDEME!" ---------------------------------------------
+   Lista de cosas que me gustan, con ideas de regalo. Para añadir una,
+   copia un bloque { ... } entero (con su coma).
+   icono -> emoji | titulo -> tema | gusta -> qué me gusta | ideas -> lista de ideas
+   ------------------------------------------------------------------------ */
+const GUSTOS = [
+  { icono: "🐉", titulo: "Series", gusta: "Dragon Ball Z, Fullmetal Alchemist, Naruto, Shin-chan",
+    ideas: ["Figura o póster de alguna de las dos series", "Manga", "Pijama de la serie"] },
+  { icono: "📚", titulo: "Libros", gusta: "Clásicos",
+    ideas: ["Un clásico en edición bonita de tapa dura o alguno formato bolsillo"] },
+  { icono: "🎮", titulo: "Videojuegos", gusta: "Videojuegos",
+    ideas: ["Tarjeta regalo de Steam"] },
+  { icono: "🛍️", titulo: "Ropa", gusta: "Ropa",
+    ideas: ["Tarjeta regalo de Inditex"] },
+  { icono: "🔌", titulo: "Tecnología", gusta: "Electrónica y programación",
+    ideas: ["Kit de Arduino", "Kit de microsoldadura", "ESP32 (o cualquier otro microprocesador)"] },
+  { icono: "🥊", titulo: "Boxeo", gusta: "Boxeo y Muay Thai",
+    ideas: ["Equipo de entrenamiento de boxeo como Punching Bag, saco de boxeo, cualquier cosa a lo que se le pueda pegar"] }
+];
+
+/* --- TEXTOS DE LA PANTALLA DE RESULTADO ----------------------------------- */
+TEXTOS.saludoResultado = "Los Reyes han consultado las estrellas y el oráculo dice:";
+TEXTOS.tituloSorpresa = "Lo que más me gusta";
+TEXTOS.subSorpresa = "Aquí tienes mis gustos y algunas ideas para acertar seguro.";
+
+/* ==========================================================================
+   FIN DE LA ZONA EDITABLE — no hace falta tocar nada de aquí hacia abajo
+   ========================================================================== */
+
+const app = document.getElementById('app');
+let respuestas = {}, paso = 0, cola = [], pos = 0, avisoAmpliado = false;
+
+function esc(t){ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function mostrar(html){
+  const viejo = app.firstElementChild;
+  const poner = () => { app.innerHTML = '<section class="pantalla activa">'+html+'</section>'; const f=app.querySelector('button,a'); if(f) f.focus({preventScroll:true}); };
+  if(viejo){ viejo.classList.add('sale'); setTimeout(poner,280); } else poner();
+}
+
+function inicio(){
+  respuestas={}; paso=0; pos=0;
+  mostrar(`<div class="coronas" aria-hidden="true"><span>👑</span><span>⭐</span><span>👑</span></div>
+    <h1>${esc(TEXTOS.titulo)}</h1><p class="sub">${esc(TEXTOS.subtitulo)}</p>
+    <button class="btn oro" id="ini">${esc(TEXTOS.botonInicio)}</button>`);
+  setTimeout(()=>document.getElementById('ini').onclick=pregunta,330);
+}
+
+function pregunta(){
+  const p = PREGUNTAS[paso];
+  mostrar(`<div class="progreso" role="progressbar" aria-valuemin="0" aria-valuemax="${PREGUNTAS.length}" aria-valuenow="${paso+1}"><i style="width:${(paso+1)/PREGUNTAS.length*100}%"></i></div>
+    <h2>${esc(p.titulo)}</h2><div class="opciones">`+
+    p.opciones.map((o,i)=>`<button class="opcion" data-i="${i}"><span class="ic" aria-hidden="true">${o.icono}</span><span>${esc(o.texto)}${o.detalle?'<small>'+esc(o.detalle)+'</small>':''}</span></button>`).join('')+`</div>`);
+  setTimeout(()=>app.querySelectorAll('.opcion').forEach(b=>b.onclick=()=>{
+    respuestas[p.id]=p.opciones[b.dataset.i].valor; paso++;
+    paso<PREGUNTAS.length ? pregunta() : (respuestas.tipo==='sorpresa' ? sorpresa() : resultado());
+  }),330);
+}
+
+function sorpresa(){
+  mostrar(`<h1 style="font-size:clamp(1.6rem,7vw,2.3rem)">${esc(TEXTOS.tituloSorpresa)}</h1><p class="sub">${esc(TEXTOS.subSorpresa)}</p>
+    <div class="gustos">`+GUSTOS.map(g=>`<div class="gusto"><span class="ic" aria-hidden="true">${g.icono}</span><div><h3>${esc(g.titulo)}</h3><p>Me gusta: ${esc(g.gusta)}</p><ul>`+g.ideas.map(i=>`<li>${esc(i)}</li>`).join('')+`</ul></div></div>`).join('')+`</div>
+    <button class="btn oro" id="verlista">Ver un regalo de mi lista</button>
+    <button class="btn borde" id="reinicio">Volver a empezar el test</button>`);
+  setTimeout(()=>{
+    document.getElementById('verlista').onclick=()=>{respuestas.tipo='cualquiera';resultado();};
+    document.getElementById('reinicio').onclick=inicio;
+    lanzarConfeti();
+  },330);
+}
+
+function barajar(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function resultado(){
+  const enPresupuesto = REGALOS.filter(r=>r.presupuesto===respuestas.presupuesto);
+  let exactos = respuestas.tipo==='cualquiera' ? enPresupuesto : enPresupuesto.filter(r=>r.categoria===respuestas.tipo);
+  avisoAmpliado = exactos.length===0;
+  if(avisoAmpliado) exactos = enPresupuesto;
+  const resto = enPresupuesto.filter(r=>!exactos.includes(r));
+  cola = barajar(exactos).concat(barajar(resto));
+  if(!cola.length) cola = barajar(REGALOS);
+  pos = 0; pintar(true);
+}
+
+function pintar(confeti){
+  const r = cola[pos];
+  const enlaces = (r.enlaces||[]).map(e=>`<a class="btn compra" href="${esc(e.url)}" target="_blank" rel="noopener">🎁 ${esc(e.texto||'Ver regalo')}</a>`).join('')
+    || '<p class="sin-enlace">Aún no hay enlace: ¡pregúntame y te lo paso!</p>';
+  const foto = r.imagenUrl ? `<div class="foto"><img src="${esc(r.imagenUrl)}" alt="${esc(r.titulo)}" onerror="this.parentNode.innerHTML='<span aria-hidden=&quot;true&quot;>${r.icono||'🎁'}</span>'"></div>`
+                           : `<div class="foto" role="img" aria-label="${esc(r.titulo)}"><span aria-hidden="true">${r.icono||'🎁'}</span></div>`;
+  const aviso = (avisoAmpliado && pos===0) ? '<p class="aviso">No tengo nada justo de ese tipo en tu presupuesto, pero mira esto:</p>' : '';
+  mostrar(`<p class="sub" style="margin-bottom:1em">${esc(TEXTOS.saludoResultado)}</p>
+    <article class="pergamino"><span class="cinta">Regalo real</span>${aviso}${foto}
+      <h2>${esc(r.titulo)}</h2><p>${esc(r.descripcion)}</p>
+      ${r.notasExtra?`<p class="nota">${esc(r.notasExtra)}</p>`:''}
+      <div class="enlaces">${enlaces}</div></article>
+    <div class="pie">${cola.length>1?'<button class="btn borde" id="otra">Ver otra opción dentro de mi presupuesto</button>':''}
+    <button class="btn borde" id="reinicio">Volver a empezar el test</button></div>`);
+  setTimeout(()=>{
+    const o=document.getElementById('otra'); if(o) o.onclick=()=>{pos=(pos+1)%cola.length;pintar(true)};
+    document.getElementById('reinicio').onclick=inicio;
+    if(confeti) lanzarConfeti();
+  },330);
+}
+
+/* ---- Fondo de estrellas ---- */
+const ce=document.getElementById('estrellas'), cx=ce.getContext('2d');
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let estrellas=[];
+function ajustar(){ ce.width=innerWidth; ce.height=innerHeight;
+  estrellas=Array.from({length:Math.min(140,Math.round(innerWidth*innerHeight/7000))},()=>({x:Math.random()*ce.width,y:Math.random()*ce.height,r:Math.random()*1.4+.3,f:Math.random()*6.28,v:Math.random()*.02+.005,d:Math.random()*.15+.03})); }
+function dibujaEstrellas(){
+  cx.clearRect(0,0,ce.width,ce.height);
+  for(const s of estrellas){ s.f+=s.v; s.y+=reducido?0:s.d; if(s.y>ce.height) s.y=0;
+    cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.f)); cx.fillStyle='#fdfbf7'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.28); cx.fill(); }
+  if(!reducido) requestAnimationFrame(dibujaEstrellas);
+}
+addEventListener('resize',ajustar); ajustar(); dibujaEstrellas();
+
+/* ---- Confeti dorado ---- */
+const cc=document.getElementById('confeti'), cf=cc.getContext('2d');
+let piezas=[], animando=false;
+function lanzarConfeti(){
+  if(reducido) return;
+  cc.width=innerWidth; cc.height=innerHeight;
+  const col=['#d4af37','#e6c75a','#8b0000','#fdfbf7'];
+  for(let i=0;i<130;i++) piezas.push({x:cc.width/2+(Math.random()-.5)*80,y:cc.height*.4,vx:(Math.random()-.5)*11,vy:-Math.random()*11-3,w:Math.random()*8+4,h:Math.random()*5+3,a:Math.random()*6.28,va:(Math.random()-.5)*.3,c:col[i%4],estrella:i%5===0});
+  if(!animando){animando=true;requestAnimationFrame(pasoConfeti);}
+}
+function pasoConfeti(){
+  cf.clearRect(0,0,cc.width,cc.height);
+  piezas=piezas.filter(p=>p.y<cc.height+20);
+  for(const p of piezas){ p.vy+=.28; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+    cf.save(); cf.translate(p.x,p.y); cf.rotate(p.a); cf.fillStyle=p.c;
+    if(p.estrella){cf.font='16px serif';cf.fillText('★',-6,6);} else cf.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    cf.restore(); }
+  if(piezas.length) requestAnimationFrame(pasoConfeti); else {animando=false;cf.clearRect(0,0,cc.width,cc.height);}
+}
+
+inicio();
+</script>
+</body>
+</html>
